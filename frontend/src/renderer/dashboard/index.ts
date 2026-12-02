@@ -796,10 +796,11 @@ function renderTodoList(): void {
 
     const priorityCol = document.createElement('div');
     priorityCol.className = 'todo-col col-priority';
+    const PRIO_EMOJI: string[] = ['🔴', '🟠', '🟡', '🟢', '🔵'];
     const prioTag = document.createElement('span');
-    prioTag.className = `todo-prio prio-${t.priority}`;
-    prioTag.textContent = `P${t.priority}`;
-    prioTag.title = '优先级';
+    prioTag.className = 'todo-prio';
+    prioTag.textContent = PRIO_EMOJI[Math.min(Math.max(t.priority, 1), 5) - 1] ?? '🟡';
+    prioTag.title = `优先级 P${t.priority}`;
     priorityCol.appendChild(prioTag);
 
     const body = document.createElement('div');
