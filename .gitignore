@@ -9,3 +9,6 @@ qa/*
 .DS_Store
 Thumbs.db
 incoming-assets/
+
+# 本地预览效果图（临时产物）
+preview/

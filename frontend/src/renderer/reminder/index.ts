@@ -32,6 +32,14 @@ const cancelBtn = document.getElementById('cancel-btn') as HTMLButtonElement;
 const composePanel = document.getElementById('compose-panel') as HTMLElement;
 const duePanel = document.getElementById('due-panel') as HTMLElement;
 const cardTitle = document.getElementById('card-title') as HTMLElement;
+const cardTitleText = document.getElementById('card-title-text') as HTMLElement;
+const cardTitleIcon = cardTitle.querySelector('use') as SVGUseElement;
+
+/** 切换标题：图标 + 文本，替代 emoji 前缀 */
+function setCardTitle(icon: string, text: string): void {
+  cardTitleIcon.setAttribute('href', `#i-${icon}`);
+  cardTitleText.textContent = text;
+}
 const dueText = document.getElementById('due-text') as HTMLElement;
 const dueTime = document.getElementById('due-time') as HTMLElement;
 const dismissBtn = document.getElementById('dismiss-btn') as HTMLButtonElement;
@@ -48,7 +56,7 @@ function showCompose(): void {
   dueKind = 'reminder';
   composePanel.style.display = 'block';
   duePanel.style.display = 'none';
-  cardTitle.textContent = '⏰ 添加提醒';
+  setCardTitle('clock', '添加提醒');
 }
 
 /** 到点模式：展示提醒内容与稍后提醒入口 */
@@ -58,7 +66,7 @@ function showDue(reminder: Reminder): void {
   completeBtn.style.display = 'none';
   composePanel.style.display = 'none';
   duePanel.style.display = 'block';
-  cardTitle.textContent = '⏰ 到点提醒';
+  setCardTitle('clock', '到点提醒');
   dueText.textContent = reminder.text;
   const repeatTxt =
     reminder.repeat === 'hourly'
@@ -85,7 +93,7 @@ function showDueTodo(todo: Todo, overdueDays: number): void {
   completeBtn.style.display = 'block';
   composePanel.style.display = 'none';
   duePanel.style.display = 'block';
-  cardTitle.textContent = overdueDays > 0 ? `📌 待办已过期 ${overdueDays} 天` : '📌 待办提醒';
+  setCardTitle('pin', overdueDays > 0 ? `待办已过期 ${overdueDays} 天` : '待办提醒');
   dueText.textContent = todo.content ? `${todo.title}\n${todo.content}` : todo.title;
   dueTime.textContent = `截止 ${new Date(todo.dueAt).toLocaleString('zh-CN', {
     month: 'numeric',

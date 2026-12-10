@@ -4,6 +4,21 @@ import { PET_PROFILES } from '../../pet-profiles';
 const box = document.getElementById('todo-box') as HTMLButtonElement | null;
 const badge = document.getElementById('todo-box-badge');
 
+// 图标颜色跟随当前宠物主题
+let lastPetId: string | undefined;
+function applyTheme(): void {
+  const spec = PET_PROFILES.find((p) => p.id === lastPetId)?.spec ?? PET_PROFILES[0]?.spec;
+  if (spec) document.documentElement.style.setProperty('--primary', spec.experience.theme.primary);
+}
+void window.petAPI?.settings.get().then((settings) => {
+  lastPetId = settings?.currentPet;
+  applyTheme();
+});
+window.petAPI?.events.onPetChanged((petId) => {
+  lastPetId = petId;
+  applyTheme();
+});
+
 // 按当前宠物素材的透明留白比例上报，箱子贴边时 Rust 侧据此收拢视觉间距
 async function reportTrim(): Promise<void> {
   try {

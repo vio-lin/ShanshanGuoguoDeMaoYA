@@ -20,6 +20,7 @@
         justify-content: center;
         font-family: -apple-system, 'PingFang SC', sans-serif;
       }
+      .svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
       #todo-box {
         position: relative;
         width: 48px;
@@ -36,9 +37,14 @@
         transform: translateY(-2px) scale(1.08);
       }
       .icon {
-        font-size: 32px;
-        line-height: 1;
-        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+        width: 30px;
+        height: 30px;
+        fill: none;
+        stroke: var(--primary, #8B6F47);
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.16));
       }
       .badge {
         position: fixed;
@@ -49,7 +55,7 @@
         padding: 0 4px;
         box-sizing: border-box;
         border-radius: 9px;
-        background: #ff8a24;
+        background: var(--primary, #8B6F47);
         color: #fff;
         font-size: 11px;
         line-height: 17px;
@@ -65,8 +71,11 @@
     </style>
   </head>
   <body>
+    <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8.5 12 4l9 4.5v7L12 20l-9-4.5v-7Z"/><path d="M3 8.5 12 13l9-4.5M12 13v7"/></symbol>
+    </svg>
     <button id="todo-box" title="待办箱子">
-      <span class="icon">📦</span>
+      <svg class="icon"><use href="#i-box"></use></svg>
       <span class="badge" id="todo-box-badge" hidden>0</span>
     </button>
     <script type="module" src="/frontend/src/api.ts"></script>

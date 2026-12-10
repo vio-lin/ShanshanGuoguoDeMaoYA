@@ -4,546 +4,49 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>桌宠小屋</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-    #dashboard {
-      width: 100%;
-      height: 100%;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .card {
-      background: var(--surface, #ffffff);
-      border-radius: var(--radius, 24px);
-      padding: 20px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-    }
-    .header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-    .pet-avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: var(--background, #fff7ed);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-    }
-    .pet-info h2 {
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--text, #3a2a20);
-      margin-bottom: 4px;
-    }
-    .pet-info p {
-      font-size: 13px;
-      color: var(--muted, #9a7b6a);
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .stat-item {
-      background: var(--background, #fff7ed);
-      border-radius: 16px;
-      padding: 14px;
-    }
-    .stat-label {
-      font-size: 12px;
-      color: var(--muted, #9a7b6a);
-      margin-bottom: 6px;
-    }
-    .stat-value {
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--text, #3a2a20);
-    }
-    .stat-value small {
-      font-size: 12px;
-      font-weight: normal;
-      color: var(--muted, #9a7b6a);
-    }
-    .section-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text, #3a2a20);
-      margin-bottom: 12px;
-    }
-    .interactions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .interaction-btn {
-      padding: 10px 16px;
-      border: none;
-      border-radius: 12px;
-      background: var(--background, #fff7ed);
-      color: var(--text, #3a2a20);
-      font-size: 14px;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .interaction-btn:hover {
-      background: var(--accent, #ffc987);
-      transform: translateY(-1px);
-    }
-    .settings-group {
-      margin-bottom: 16px;
-    }
-    .setting-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--background, #fff7ed);
-    }
-    .setting-item:last-child {
-      border-bottom: none;
-    }
-    .setting-label {
-      font-size: 14px;
-      color: var(--text, #3a2a20);
-    }
-    .setting-desc {
-      font-size: 12px;
-      color: var(--muted, #9a7b6a);
-    }
-    .toggle {
-      position: relative;
-      width: 44px;
-      height: 24px;
-      background: var(--muted, #9a7b6a);
-      border-radius: 12px;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .toggle.active {
-      background: var(--primary, #ff8a24);
-    }
-    .toggle::after {
-      content: '';
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 20px;
-      height: 20px;
-      background: white;
-      border-radius: 50%;
-      transition: transform 0.2s;
-    }
-    .toggle.active::after {
-      transform: translateX(20px);
-    }
-    .size-selector {
-      display: flex;
-      gap: 8px;
-    }
-    .size-btn {
-      padding: 6px 12px;
-      border: 1px solid var(--accent, #ffc987);
-      border-radius: 8px;
-      background: transparent;
-      color: var(--text, #3a2a20);
-      font-size: 12px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .size-btn.active {
-      background: var(--primary, #ff8a24);
-      border-color: var(--primary, #ff8a24);
-      color: white;
-    }
-    .gap-control {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .gap-control input[type="range"] {
-      width: 110px;
-      accent-color: var(--primary, #ff8a24);
-    }
-    .gap-value {
-      min-width: 22px;
-      text-align: right;
-      font-size: 12px;
-      color: var(--text-secondary, #8a7666);
-    }
-    .close-btn {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      width: 32px;
-      height: 32px;
-      border: none;
-      background: var(--background, #fff7ed);
-      border-radius: 50%;
-      color: var(--muted, #9a7b6a);
-      font-size: 18px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
-    }
-    .close-btn:hover {
-      background: var(--accent, #ffc987);
-      color: var(--text, #3a2a20);
-    }
-    .update-btn {
-      padding: 8px 16px;
-      border: none;
-      border-radius: 10px;
-      background: var(--primary, #ff8a24);
-      color: white;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .update-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(255, 138, 36, 0.3);
-    }
-    .update-btn:disabled {
-      opacity: 0.6;
-      cursor: default;
-      transform: none;
-      box-shadow: none;
-    }
-    .content-scroll {
-      flex: 1;
-      overflow-y: auto;
-      padding-right: 4px;
-      min-height: 0;
-    }
-    .content-scroll::-webkit-scrollbar {
-      width: 8px;
-    }
-    .content-scroll::-webkit-scrollbar-thumb {
-      background: var(--accent, #ffc987);
-      border-radius: 4px;
-    }
-    .anniversary-box {
-      max-height: 200px;
-      overflow-y: auto;
-      padding-right: 6px;
-      border: 1px solid var(--border, #eee);
-      border-radius: 8px;
-      padding: 8px;
-    }
-    .anniversary-box::-webkit-scrollbar {
-      width: 6px;
-    }
-    .anniversary-box::-webkit-scrollbar-thumb {
-      background: var(--accent, #ffc987);
-      border-radius: 3px;
-    }
-    .tab-nav {
-      display: flex;
-      gap: 4px;
-      margin-bottom: 16px;
-      padding: 4px;
-      background: var(--background, #fff7ed);
-      border-radius: 12px;
-    }
-    .tab-btn {
-      flex: 1;
-      padding: 8px 0;
-      border: none;
-      background: transparent;
-      border-radius: 8px;
-      font-size: 13px;
-      color: var(--muted, #9a7b6a);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .tab-btn.active {
-      background: var(--surface, #fff);
-      color: var(--text, #3a2a20);
-      font-weight: 600;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    }
-    .tab-page { display: none; }
-    .tab-page.active { display: block; }
-    .changelog-item {
-      padding: 10px 12px;
-      background: var(--background, #fff7ed);
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .changelog-item:hover { background: #ffeedd; }
-    .changelog-item .ver-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .changelog-item .ver { font-weight: 600; color: var(--text, #3a2a20); font-size: 14px; }
-    .changelog-item .date { font-size: 12px; color: var(--muted, #9a7b6a); }
-    .changelog-item .changes {
-      margin-top: 8px;
-      font-size: 13px;
-      color: var(--text, #3a2a20);
-      line-height: 1.6;
-      display: none;
-    }
-    .changelog-item.expanded .changes { display: block; }
-    .changelog-item .changes ul { padding-left: 18px; }
-
-    /* 日历 */
-    .calendar {
-      background: var(--surface, #fff);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
-    }
-    .calendar-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .calendar-title {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text, #3a2a20);
-    }
-    .calendar-nav {
-      display: flex;
-      gap: 6px;
-    }
-    .calendar-nav button {
-      width: 28px;
-      height: 28px;
-      border: none;
-      border-radius: 8px;
-      background: var(--background, #fff7ed);
-      color: var(--text, #3a2a20);
-      cursor: pointer;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .calendar-nav button:hover { background: #ffeedd; }
-    .calendar-weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-      margin-bottom: 8px;
-    }
-    .calendar-weekdays div {
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted, #9a7b6a);
-      padding: 4px 0;
-    }
-    .calendar-days {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-    }
-    .cal-day {
-      aspect-ratio: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      border-radius: 10px;
-      font-size: 13px;
-      color: var(--text, #3a2a20);
-      cursor: default;
-      position: relative;
-    }
-    .cal-day.other-month { opacity: 0.25; }
-    .cal-day.today {
-      background: var(--primary, #ff8a24);
-      color: #fff;
-      font-weight: 600;
-    }
-    .cal-day.has-event {
-      background: var(--background, #fff7ed);
-      cursor: pointer;
-      border: 1.5px solid var(--accent, #ffc987);
-    }
-    .cal-day.has-event:hover { background: #ffeedd; }
-    .cal-day .event-label {
-      font-size: 9px;
-      color: var(--primary, #ff8a24);
-      font-weight: 600;
-      margin-top: 2px;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      padding: 0 2px;
-    }
-    .cal-day.today .event-label { color: #fff; }
-    .calendar-event-detail {
-      margin-top: 12px;
-      padding: 12px;
-      background: var(--background, #fff7ed);
-      border-radius: 12px;
-      display: none;
-    }
-    .calendar-event-detail.show { display: block; }
-    .calendar-event-detail .ev-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text, #3a2a20);
-      margin-bottom: 4px;
-    }
-    .calendar-event-detail .ev-desc {
-      font-size: 12px;
-      color: var(--muted, #9a7b6a);
-      line-height: 1.5;
-      margin-bottom: 10px;
-    }
-    .calendar-event-detail button {
-      padding: 6px 14px;
-      border: none;
-      border-radius: 8px;
-      background: var(--primary, #ff8a24);
-      color: #fff;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    /* 待办：日历标记 / 三栏 / 列表 / 编辑 */
-    #todo-calendar { padding: 12px; }
-    #todo-calendar .calendar-days { gap: 3px; }
-    #todo-calendar .cal-day {
-      aspect-ratio: auto; height: 38px; border-radius: 8px; font-size: 12px;
-    }
-    #todo-calendar .cal-day.has-event.today { background: var(--primary, #ff8a24); color: #fff; }
-    #todo-calendar .cal-day.has-event.today .todo-dot { box-shadow: 0 0 0 1px #fff; }
-    .todo-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .cal-day.todo-day { cursor: pointer; }
-    .cal-day.todo-day:hover { background: #ffeedd; }
-    .cal-day.selected { outline: 2px solid var(--accent, #ffc987); outline-offset: -2px; }
-    .todo-dots { display: flex; gap: 2px; margin-top: 3px; height: 6px; align-items: center; }
-    .todo-dot { width: 5px; height: 5px; border-radius: 50%; }
-
-    .todo-tabs { display: flex; gap: 6px; margin: 12px 0 10px; }
-    .todo-tab {
-      flex: 1; border: none; border-radius: 10px; padding: 8px 6px; font-size: 12px;
-      background: var(--background, #fff7ed); color: var(--muted, #9a7b6a); cursor: pointer;
-    }
-    .todo-tab.active { background: var(--primary, #ff8a24); color: #fff; font-weight: 600; }
-
-    .todo-item {
-      display: flex; gap: 10px; align-items: stretch; padding: 10px; border-radius: 12px;
-      background: var(--surface, #fff); box-shadow: 0 1px 6px rgba(0,0,0,0.05); margin-bottom: 8px;
-    }
-    .todo-bar { width: 4px; border-radius: 2px; flex: 0 0 4px; }
-    .todo-body { flex: 1; min-width: 0; cursor: pointer; }
-    .todo-title { font-size: 13px; font-weight: 600; color: var(--text, #3a2a20); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .todo-item.closed .todo-title { text-decoration: line-through; color: var(--muted, #9a7b6a); }
-    .todo-content { font-size: 12px; color: var(--muted, #9a7b6a); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; }
-    .todo-meta { font-size: 11px; color: var(--muted, #9a7b6a); margin-top: 4px; display: flex; gap: 8px; flex-wrap: wrap; }
-    .todo-meta .overdue { color: #c0392b; font-weight: 600; }
-    .todo-actions { display: flex; flex-direction: column; gap: 2px; justify-content: center; position: relative; }
-    .todo-action { border: none; background: transparent; cursor: pointer; font-size: 14px; padding: 3px 5px; border-radius: 6px; }
-    .todo-action:hover { background: #ffeedd; }
-    .todo-postpone-menu { display: flex; flex-direction: column; gap: 3px; position: absolute; right: 38px; top: 0; z-index: 5; }
-    .todo-postpone-menu[hidden] { display: none; }
-    .todo-postpone-btn {
-      border: none; border-radius: 7px; padding: 3px 8px; font-size: 11px; cursor: pointer;
-      background: #fff; color: var(--text, #3a2a20); box-shadow: 0 2px 8px rgba(0,0,0,0.1); white-space: nowrap;
-    }
-
-    /* 待办表格：表头 + 行共用网格列宽 */
-    .todo-table-head, .todo-item {
-      display: grid; grid-template-columns: 34px minmax(0, 1fr) 92px 92px 74px;
-      gap: 8px; align-items: center;
-    }
-    .todo-table-head {
-      padding: 6px 10px; margin-bottom: 6px; border-radius: 10px;
-      background: var(--background, #fff7ed); font-size: 11px; color: var(--muted, #9a7b6a); font-weight: 600;
-    }
-    .todo-table-head .todo-col { cursor: pointer; user-select: none; }
-    .todo-table-head .todo-col:hover { color: var(--primary, #ff8a24); }
-    .todo-table-head .col-title, .todo-table-head .col-actions { cursor: default; }
-    .todo-col { min-width: 0; font-size: 11px; color: var(--muted, #9a7b6a); }
-    .col-due, .col-created { text-align: right; white-space: nowrap; }
-    .col-due.overdue { color: #c0392b; font-weight: 600; }
-    .todo-prio {
-      display: inline-block; width: 22px; text-align: center; border-radius: 6px;
-      font-size: 10px; font-weight: 700; color: #fff; padding: 2px 0;
-    }
-    .abandon-reason { color: #b06a00; }
-    .todo-abandon-input {
-      border: 1px solid #e6d3c2; border-radius: 7px; padding: 4px 6px; font-size: 11px;
-      width: 150px; box-sizing: border-box;
-    }
-    .todo-actions.col-actions { flex-direction: row; gap: 2px; justify-content: flex-end; }
-    .todo-actions .todo-postpone-menu { right: 0; top: 24px; }
-    .todo-item .todo-body { grid-column: 2; }
-    .todo-postpone-btn:hover { background: #ffeedd; }
-    .todo-history { font-size: 11px; color: var(--muted, #9a7b6a); margin-top: 4px; }
-
-    .todo-editor {
-      background: var(--background, #fff7ed); border-radius: 14px; padding: 12px;
-      display: flex; flex-direction: column; gap: 8px; margin-top: 10px;
-    }
-    .todo-editor[hidden] { display: none; }
-    .todo-editor input[type="text"], .todo-editor textarea, .todo-editor input[type="date"], .todo-editor input[type="time"] {
-      width: 100%; box-sizing: border-box; border: 1px solid #f0d8c2; border-radius: 10px;
-      padding: 8px 10px; font-size: 13px; font-family: inherit; background: #fff; color: var(--text, #3a2a20);
-      outline: none;
-    }
-    .todo-editor textarea { resize: vertical; min-height: 64px; }
-    .todo-editor-row { display: flex; gap: 8px; }
-    .todo-editor-row input { flex: 1; }
-    .todo-priority-picker { display: flex; gap: 8px; }
-    .todo-priority-dot { width: 28px; height: 28px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
-    .todo-priority-dot.active { border-color: #3a2a20; }
-    .todo-editor-actions { display: flex; justify-content: flex-end; gap: 8px; }
-    .todo-editor-actions .update-btn.primary { background: var(--primary, #ff8a24); color: #fff; border-color: transparent; }
-  </style>
 </head>
 <body>
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+    <symbol id="i-todo" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 20h16M5 20v-7h14v7M5 13c0-2 2-3 3.5-2.5S12 11 12 9s3.5 1.5 5.5 1.5S21 11 21 13"/><path d="M12 6v2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-cat" viewBox="0 0 24 24"><path d="M4 9 5 4l4 3M20 9l-1-5-4 3"/><path d="M5 10c0-3 3-5 7-5s7 2 7 5v3c0 4-3 6-7 6s-7-2-7-6v-3Z"/><path d="M9 12h.01M15 12h.01M10 15c1 .7 3 .7 4 0"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 15.6 12 20 12 20Z"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14c.8 1.2 2 2 3.5 2s2.7-.8 3.5-2"/><path d="M9 9h.01M15 9h.01"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 16l.6 1.8L21.5 18l-1.9.7L19 20.5l-.6-1.8L16.5 18l1.9-.4L19 16Z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 6.5l2.6 1.5M17.2 16l2.6 1.5M4.2 17.5l2.6-1.5M17.2 8l2.6-1.5"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01M9 16h6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="1.6"/><path d="M11 21l2-6-3-3 1-4 3 2 3 1"/><path d="M10 12l-3 3M13 15l3 6"/></symbol>
+    <symbol id="i-jump" viewBox="0 0 24 24"><path d="M12 21V8M8 12l4-4 4 4"/><circle cx="12" cy="4" r="1.5"/></symbol>
+    <symbol id="i-stalk" viewBox="0 0 24 24"><path d="M4 20c2-1 4-1 6 0s4 1 6 0 4-1 4 0"/><path d="M8 16c0-3 2-5 4-5s4 2 4 5"/></symbol>
+    <symbol id="i-bury" viewBox="0 0 24 24"><path d="M4 19h16M7 19c0-3 2-5 5-5s5 2 5 5"/><path d="M12 14V9M9 11l3-3 3 3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 5h11l-2 3 2 3H5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 6v5h-5M4 18v-5h5"/><path d="M6.3 9A7 7 0 0 1 18.5 7M17.7 15A7 7 0 0 1 5.5 17"/></symbol>
+  </svg>
+
   <div id="dashboard">
-    <div class="card" style="position: relative; flex: 1; display: flex; flex-direction: column;">
-      <button class="close-btn" id="close-btn">×</button>
+    <div class="card" style="flex: 1; display: flex; flex-direction: column;">
+      <button class="close-btn" id="close-btn" title="关闭">
+        <svg class="ic"><use href="#i-close"></use></svg>
+      </button>
       <div class="tab-nav">
-        <button class="tab-btn active" data-tab="home">🏠 主页</button>
-        <button class="tab-btn" data-tab="todo">📝 待办</button>
-        <button class="tab-btn" data-tab="festival">🎂 纪念日</button>
-        <button class="tab-btn" data-tab="changelog">📋 更新日志</button>
+        <button class="tab-btn active" data-tab="home"><svg class="ic"><use href="#i-home"></use></svg>主页</button>
+        <button class="tab-btn" data-tab="todo"><svg class="ic"><use href="#i-todo"></use></svg>待办</button>
+        <button class="tab-btn" data-tab="festival"><svg class="ic"><use href="#i-cake"></use></svg>纪念日</button>
+        <button class="tab-btn" data-tab="changelog"><svg class="ic"><use href="#i-list"></use></svg>更新日志</button>
       </div>
       <div class="content-scroll">
         <!-- 主页 tab -->
         <div class="tab-page active" id="tab-home">
         <div class="header">
-          <div class="pet-avatar">🐱</div>
+          <div class="pet-avatar"><svg class="ic ic-lg"><use href="#i-cat"></use></svg></div>
           <div class="pet-info">
             <h2 id="pet-name">桌宠</h2>
             <p id="pet-personality">正在加载角色信息</p>
@@ -552,31 +55,31 @@
 
         <div class="stats-grid">
           <div class="stat-item">
-            <div class="stat-label">💕 好感度</div>
+            <div class="stat-label"><svg class="ic"><use href="#i-heart"></use></svg>好感度</div>
             <div class="stat-value" id="affection">0</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">😊 心情</div>
+            <div class="stat-label"><svg class="ic"><use href="#i-smile"></use></svg>心情</div>
             <div class="stat-value" id="mood">80</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">🎯 今日互动</div>
+            <div class="stat-label"><svg class="ic"><use href="#i-target"></use></svg>今日互动</div>
             <div class="stat-value" id="today-interactions">0</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">⏰ 陪伴时长</div>
+            <div class="stat-label"><svg class="ic"><use href="#i-clock"></use></svg>陪伴时长</div>
             <div class="stat-value" id="companion-minutes">0<small>分钟</small></div>
           </div>
         </div>
 
         <div class="settings-group">
-          <div class="section-title">✨ 互动</div>
+          <div class="section-title">互动</div>
           <div class="interactions" id="interactions-list">
           </div>
         </div>
 
         <div class="settings-group">
-          <div class="section-title">⚙️ 设置</div>
+          <div class="section-title">设置</div>
           <div class="setting-item">
             <div>
               <div class="setting-label">置顶显示</div>
@@ -623,7 +126,7 @@
         </div>
 
         <div class="settings-group">
-          <div class="section-title">🤖 Claude 技能</div>
+          <div class="section-title">Claude 技能</div>
           <div class="setting-desc" style="margin-bottom: 10px;">
             在 Claude Code 里说「小猫咪 帮我…」即可把待办/任务/会议直接送进桌宠的待办箱子。
           </div>
@@ -639,7 +142,7 @@
               <div class="setting-desc" style="margin-top: 6px;">
                 <button class="update-btn" id="skill-keyword-btn" style="white-space: normal; text-align: left;">小猫咪 帮我 加个会议，今天下午 3 点</button>
               </div>
-              <div class="setting-desc" id="skill-copied" style="display: none; color: var(--primary, #ff8a24); margin-top: 6px;">
+              <div class="setting-desc" id="skill-copied" style="display: none; margin-top: 6px;">
                 已复制示例，粘贴到 Claude Code 发送即可触发
               </div>
             </div>
@@ -659,8 +162,8 @@
         <div class="tab-page" id="tab-todo">
         <div class="settings-group">
           <div class="todo-toolbar">
-            <div class="section-title" style="margin-bottom: 0;">📝 待办</div>
-            <button class="update-btn" id="todo-new-btn" style="padding: 6px 12px; font-size: 12px;">＋ 新建</button>
+            <div class="section-title" style="margin-bottom: 0;">待办</div>
+            <button class="update-btn" id="todo-new-btn" style="padding: 6px 12px; font-size: 12px;"><svg class="ic"><use href="#i-plus"></use></svg>新建</button>
           </div>
 
           <div class="calendar" id="todo-calendar">
@@ -686,7 +189,7 @@
           </div>
 
           <div id="todo-list" style="display: flex; flex-direction: column;"></div>
-          <div class="setting-desc" id="todo-empty" style="text-align: center; color: var(--muted, #9a7b6a); padding: 20px 0;">
+          <div class="setting-desc" id="todo-empty" style="text-align: center; color: var(--muted); padding: 20px 0;">
             暂无待办
           </div>
 
@@ -710,7 +213,7 @@
         <!-- 纪念日 tab -->
         <div class="tab-page" id="tab-festival">
         <div class="settings-group">
-          <div class="section-title">🎂 纪念日日历</div>
+          <div class="section-title">纪念日日历</div>
           <div class="calendar">
             <div class="calendar-header">
               <div class="calendar-title" id="cal-title">2026年1月</div>
@@ -729,9 +232,9 @@
             <div class="ev-desc" id="ev-desc"></div>
             <button id="ev-preview">预览效果</button>
           </div>
-          <div id="anniversary-status-row" style="margin-top: 10px; display: none; align-items: center; justify-content: space-between; padding: 10px 12px; background: var(--background, #fff7ed); border-radius: 10px;">
+          <div id="anniversary-status-row" style="margin-top: 10px; display: none; align-items: center; justify-content: space-between; padding: 10px 12px;">
             <div class="setting-desc" id="anniversary-status" style="margin-top: 0;"></div>
-            <button id="anniversary-reset" style="padding: 6px 14px; border: none; border-radius: 8px; background: var(--primary, #ff8a24); color: #fff; font-size: 12px; cursor: pointer; white-space: nowrap;">恢复正常</button>
+            <button id="anniversary-reset" style="padding: 6px 14px; font-size: 12px; cursor: pointer; white-space: nowrap;">恢复正常</button>
           </div>
         </div>
         </div>
@@ -739,17 +242,17 @@
         <!-- 更新日志 tab -->
         <div class="tab-page" id="tab-changelog">
         <div class="settings-group">
-          <div class="section-title">📋 版本更新</div>
+          <div class="section-title">版本更新</div>
           <div id="changelog-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
         </div>
         <div class="settings-group">
-          <div class="section-title">🔄 更新检查</div>
+          <div class="section-title">更新检查</div>
           <div class="setting-item">
             <div>
               <div class="setting-label">当前版本</div>
               <div class="setting-desc" id="update-version">检查中…</div>
             </div>
-            <button class="update-btn" id="update-btn">检查更新</button>
+            <button class="update-btn" id="update-btn"><svg class="ic"><use href="#i-refresh"></use></svg>检查更新</button>
           </div>
           <div class="setting-desc" id="update-status" style="margin-top: 8px; display: none;"></div>
         </div>

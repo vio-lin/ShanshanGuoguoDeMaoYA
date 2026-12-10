@@ -4,157 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>提醒</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-    #reminder-card {
-      width: 100%;
-      height: 100%;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .card {
-      background: var(--surface, #ffffff);
-      border-radius: var(--radius, 24px);
-      padding: 20px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
-    }
-    .title {
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--text, #3a2a20);
-      margin-bottom: 12px;
-    }
-    .input-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    label {
-      font-size: 13px;
-      color: var(--muted, #9a7b6a);
-    }
-    input[type="text"], input[type="datetime-local"], select {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1px solid var(--accent, #ffc987);
-      border-radius: 12px;
-      font-size: 14px;
-      color: var(--text, #3a2a20);
-      background: var(--background, #fff7ed);
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    select { appearance: none; -webkit-appearance: none; }
-    input:focus {
-      border-color: var(--primary, #ff8a24);
-    }
-    .btn-row {
-      display: flex;
-      gap: 10px;
-    }
-    button {
-      flex: 1;
-      padding: 10px 16px;
-      border: none;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-    button:hover {
-      opacity: 0.9;
-    }
-    .btn-primary {
-      background: var(--primary, #ff8a24);
-      color: white;
-    }
-    .btn-secondary {
-      background: var(--background, #fff7ed);
-      color: var(--text, #3a2a20);
-    }
-    .reminder-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--background, #fff7ed);
-    }
-    .reminder-item:last-child {
-      border-bottom: none;
-    }
-    .reminder-text {
-      font-size: 14px;
-      color: var(--text, #3a2a20);
-    }
-    .reminder-time {
-      font-size: 12px;
-      color: var(--muted, #9a7b6a);
-    }
-    .delete-btn {
-      background: none;
-      border: none;
-      color: var(--muted, #9a7b6a);
-      cursor: pointer;
-      padding: 4px 8px;
-      font-size: 12px;
-    }
-    .reminder-list {
-      max-height: 150px;
-      overflow-y: auto;
-    }    .reminder-list::-webkit-scrollbar {
-      width: 4px;
-    }
-    .reminder-list::-webkit-scrollbar-thumb {
-      background: var(--accent, #ffc987);
-      border-radius: 2px;
-    }
-    .due-text {
-      font-size: 15px;
-      color: var(--text, #3a2a20);
-      line-height: 1.5;
-      margin-bottom: 6px;
-      word-break: break-word;
-      white-space: pre-wrap;
-    }
-    .due-time {
-      font-size: 12px;
-      color: var(--muted, #9a7b6a);
-      margin-bottom: 14px;
-    }
-    .snooze-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .snooze-row button {
-      flex: 1;
-      padding: 8px 0;
-      font-size: 12px;
-      background: var(--background, #fff7ed);
-      color: var(--text, #3a2a20);
-      border: 1px solid var(--accent, #ffc987);
-    }
-  </style>
 </head>
 <body>
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-6 6-11a6 6 0 1 0-12 0c0 5 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></symbol>
+  </svg>
   <div id="reminder-card">
     <div class="card">
-      <div class="title" id="card-title">⏰ 添加提醒</div>
+      <div class="title" id="card-title"><svg class="ic"><use href="#i-clock"></use></svg><span id="card-title-text">添加提醒</span></div>
       <div id="compose-panel">
         <div class="input-group">
           <label>提醒内容</label>
@@ -188,7 +47,7 @@
           <button data-minutes="30">30 分钟后</button>
         </div>
         <div class="btn-row">
-          <button class="btn-secondary" id="complete-btn" style="display: none;">✓ 完成</button>
+          <button class="btn-secondary" id="complete-btn" style="display: none;"><svg class="ic"><use href="#i-check"></use></svg>完成</button>
           <button class="btn-primary" id="dismiss-btn">知道了</button>
         </div>
       </div>

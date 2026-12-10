@@ -1,114 +1,171 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* ============================================================
+   提醒窗 · 温润布偶风（与小屋一致）
+   主题色由 index.ts 注入，随宠物切换自适应。
+   ============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
   background: transparent !important;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root {
+  --primary: #8B6F47;
+  --accent: #D4A574;
+  --background: #F5EDE0;
+  --surface: #FFFFFF;
+  --text: #3D2E1F;
+  --muted: #A89078;
+  --line: rgba(61, 46, 31, 0.09);
+  --line-strong: rgba(61, 46, 31, 0.16);
+  --shadow-sm: 0 1px 2px rgba(40, 30, 20, 0.05);
+  --shadow-md: 0 4px 20px rgba(40, 30, 20, 0.08);
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 13px;
+  --fs-lg: 16px;
+  --fs-xl: 18px;
+  --r-sm: 7px;
+  --r-md: 10px;
+  --r-lg: 14px;
+}
+
+.svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ic {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 #reminder-card {
   width: 100%;
   height: 100%;
-  padding: 24px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
 }
 
 .card {
-  background: var(--surface, #ffffff);
-  border-radius: var(--radius, 24px);
-  padding: 20px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--sp-4, 16px);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .title {
-  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-lg);
   font-weight: 600;
-  color: var(--text, #3a2a20);
-  margin-bottom: 12px;
+  color: var(--text);
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
 }
+.title .ic { color: var(--primary); }
 
 .input-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: 6px;
+  margin-bottom: 14px;
 }
+label { font-size: var(--fs-sm); color: var(--muted); }
 
-label {
-  font-size: 13px;
-  color: var(--muted, #9a7b6a);
-}
-
-input[type="text"], input[type="datetime-local"] {
+input[type="text"], input[type="datetime-local"], select {
   width: 100%;
-  padding: 10px 14px;
-  border: 1px solid var(--accent, #ffc987);
-  border-radius: 12px;
-  font-size: 14px;
-  color: var(--text, #3a2a20);
-  background: var(--background, #fff7ed);
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  font-size: var(--fs-base);
+  font-family: inherit;
+  color: var(--text);
+  background: var(--surface);
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.18s;
   appearance: none;
   -webkit-appearance: none;
 }
+input:focus, select:focus { border-color: var(--primary); }
 
-input:focus {
-  border-color: var(--primary, #ff8a24);
-}
-
-.btn-row {
-  display: flex;
-  gap: 10px;
-}
-
+.btn-row { display: flex; gap: var(--sp-2, 8px); }
 button {
   flex: 1;
-  padding: 10px 16px;
-  border: none;
-  border-radius: 12px;
-  font-size: 14px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  font-size: var(--fs-base);
+  font-family: inherit;
   font-weight: 500;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: background 0.18s, border-color 0.18s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   appearance: none;
   -webkit-appearance: none;
+  background: var(--surface);
+  color: var(--text);
 }
+button:hover { background: var(--background); border-color: var(--line-strong); }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--text); border-color: var(--text); }
+.btn-secondary { background: var(--background); color: var(--text); }
 
-button:hover {
-  opacity: 0.9;
+.reminder-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
 }
-
-.btn-primary {
-  background: var(--primary, #ff8a24);
-  color: white;
+.reminder-item:last-child { border-bottom: none; }
+.reminder-text { font-size: var(--fs-base); color: var(--text); }
+.reminder-time { font-size: var(--fs-sm); color: var(--muted); }
+.delete-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: var(--fs-sm);
 }
+.delete-btn:hover { background: transparent; color: #c0392b; }
 
-.btn-secondary {
-  background: var(--background, #fff7ed);
-  color: var(--text, #3a2a20);
+.reminder-list { max-height: 150px; overflow-y: auto; scrollbar-width: none; }
+.reminder-list::-webkit-scrollbar { width: 0; height: 0; }
+.reminder-list::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+.due-text {
+  font-size: var(--fs-lg);
+  color: var(--text);
+  line-height: 1.5;
+  margin-bottom: 6px;
+  word-break: break-word;
+  white-space: pre-wrap;
 }
-
-.reminder-list {
-  max-height: 150px;
-  overflow-y: auto;
-  scrollbar-width: none;
-}
-
-.reminder-list::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-}
-
-.reminder-list::-webkit-scrollbar-thumb {
-  background: var(--accent, #ffc987);
-  border-radius: 2px;
+.due-time { font-size: var(--fs-sm); color: var(--muted); margin-bottom: 14px; }
+.snooze-row { display: flex; gap: var(--sp-2, 8px); margin-bottom: 10px; }
+.snooze-row button {
+  padding: 7px 0;
+  font-size: var(--fs-sm);
+  background: var(--background);
+  color: var(--text);
+  border: 1px solid var(--line);
 }

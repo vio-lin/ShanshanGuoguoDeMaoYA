@@ -4,6 +4,24 @@ import './index.css';
 
 let petSpec: PetSpec = PET_PROFILES[0]!.spec;
 
+/** 线性图标：引用 dashboard.html 内联 sprite，替代彩色 emoji */
+function icon(name: string, cls = 'ic'): SVGSVGElement {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', cls);
+  const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  use.setAttribute('href', `#i-${name}`);
+  svg.appendChild(use);
+  return svg;
+}
+
+/** 互动 id → 图标名；spec 里的 emoji 保留为 title 兼容数据契约 */
+const INTERACTION_ICONS: Record<string, string> = {
+  walk: 'walk',
+  jump: 'jump',
+  stalk: 'stalk',
+  bury: 'bury',
+};
+
 function applyPetIdentity(): void {
   document.title = `${petSpec.character.displayName}的小屋`;
   document.getElementById('pet-name')!.textContent = petSpec.character.displayName;
@@ -55,11 +73,10 @@ async function loadInteractions(): Promise<void> {
     for (const interaction of interactions) {
       const btn = document.createElement('button');
       btn.className = 'interaction-btn';
-      const emoji = document.createElement('span');
-      emoji.textContent = interaction.emoji;
+      btn.append(icon(INTERACTION_ICONS[interaction.id] ?? 'sparkle'));
       const label = document.createElement('span');
       label.textContent = interaction.label;
-      btn.append(emoji, label);
+      btn.append(label);
       btn.addEventListener('click', async () => {
         try {
           await window.petAPI?.interactions.trigger(interaction.id);
@@ -372,7 +389,7 @@ function showEventDetail(anniversary: Anniversary): void {
   const statusEl = document.getElementById('anniversary-status');
   if (!detail || !title || !desc || !previewBtn) return;
 
-  title.textContent = `🎂 ${anniversary.title}`;
+  title.textContent = anniversary.title;
   desc.textContent = `${anniversary.date} · ${anniversary.description}`;
   detail.classList.add('show');
 
@@ -471,6 +488,17 @@ function setupTabs(): void {
 
 // 版本更新日志
 const CHANGELOG = [
+  {
+    version: '1.8.0',
+    date: '2026-12-10',
+    changes: [
+      '🎨 界面焕新「温润布偶风」：大圆角收为克制圆角、厚重阴影改细描边 + 低饱和柔光，米白暖棕配色更贴合布偶猫调性',
+      '✏️ 全站图标统一：互动、优先级、待办操作、提醒、箱子等彩色 emoji 改为线性 SVG 图标；优先级改为 P1–P5 标签 + 色条',
+      '📐 排版层级：分组标题、等宽数字、字重字号分档，设置项加分隔线，信息不再平铺',
+      '🎨 主题一致性：修掉橙色 fallback 与 spec 棕色系串色，切换宠物（哈哈棕 / 妮妮蓝灰）时界面自动跟随',
+      '🧹 样式单一来源：小屋与提醒页的内联 style 全部收拢到 index.css，消除双份维护；待办箱补上主题注入',
+    ],
+  },
   {
     version: '1.7.0',
     date: '2026-11-25',
@@ -796,11 +824,11 @@ function renderTodoList(): void {
 
     const priorityCol = document.createElement('div');
     priorityCol.className = 'todo-col col-priority';
-    const PRIO_EMOJI: string[] = ['🔴', '🟠', '🟡', '🟢', '🔵'];
     const prioTag = document.createElement('span');
     prioTag.className = 'todo-prio';
-    prioTag.textContent = PRIO_EMOJI[Math.min(Math.max(t.priority, 1), 5) - 1] ?? '🟡';
+    prioTag.textContent = `P${t.priority}`;
     prioTag.title = `优先级 P${t.priority}`;
+    prioTag.style.background = todoColor(t.priority);
     priorityCol.appendChild(prioTag);
 
     const body = document.createElement('div');
@@ -822,12 +850,12 @@ function renderTodoList(): void {
     const overdue = t.status === 'open' && new Date(t.dueAt).getTime() < Date.now();
     const due = document.createElement('span');
     if (overdue) due.className = 'overdue';
-    due.textContent = `${overdue ? `⚠ 已过期 ${formatOverdueDuration(t.dueAt)}` : `⏰ ${formatTodoTime(t.dueAt)}`}`;
+    due.textContent = overdue ? `已过期 ${formatOverdueDuration(t.dueAt)}` : formatTodoTime(t.dueAt);
     meta.appendChild(due);
     if (t.status === 'abandoned' && t.abandonReason) {
       const abandonTag = document.createElement('span');
       abandonTag.className = 'abandon-reason';
-      abandonTag.textContent = `🚫 放弃：${t.abandonReason}`;
+      abandonTag.textContent = `放弃：${t.abandonReason}`;
       meta.appendChild(abandonTag);
     }
     if (t.postponements && t.postponements.length) {
@@ -863,7 +891,7 @@ function renderTodoList(): void {
     const toggleBtn = document.createElement('button');
     toggleBtn.className = 'todo-action';
     toggleBtn.title = t.status === 'open' ? '标记完成' : '重新打开';
-    toggleBtn.textContent = t.status === 'open' ? '✓' : '↩';
+    toggleBtn.append(icon(t.status === 'open' ? 'check' : 'undo'));
     toggleBtn.addEventListener('click', async (e) => {
       e.stopPropagation();
       if (t.status === 'open') await window.petAPI?.todos.close(t.id);
@@ -876,7 +904,7 @@ function renderTodoList(): void {
       const postponeBtn = document.createElement('button');
       postponeBtn.className = 'todo-action';
       postponeBtn.title = '延期';
-      postponeBtn.textContent = '↷';
+      postponeBtn.append(icon('clock'));
       const menu = document.createElement('div');
       menu.className = 'todo-postpone-menu';
       menu.hidden = true;
@@ -903,7 +931,7 @@ function renderTodoList(): void {
       const abandonBtn = document.createElement('button');
       abandonBtn.className = 'todo-action';
       abandonBtn.title = '放弃（需填写理由）';
-      abandonBtn.textContent = '🚫';
+      abandonBtn.append(icon('flag'));
       const abandonMenu = document.createElement('div');
       abandonMenu.className = 'todo-postpone-menu todo-abandon-menu';
       abandonMenu.hidden = true;
@@ -1145,7 +1173,7 @@ function setupSkillPanel(): void {
         return;
       }
       installStatus.textContent = result.message;
-      installStatus.style.color = result.ok ? 'var(--primary, #ff8a24)' : '#c0392b';
+      installStatus.style.color = result.ok ? 'var(--primary)' : 'var(--status-danger, #c0392b)';
       await loadSkillStatus();
     } catch (error) {
       console.error('Failed to install skill:', error);
