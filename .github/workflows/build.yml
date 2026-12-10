@@ -29,9 +29,7 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
 
       - name: Install Tauri CLI
-        uses: taiki-e/install-action@v2
-        with:
-          tool: tauri-cli
+        run: cargo install tauri-cli --locked --version '^2'
 
       - name: Build frontend (Vite)
         working-directory: ${{ env.FRONTEND_DIR }}
@@ -69,9 +67,7 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
 
       - name: Install Tauri CLI
-        uses: taiki-e/install-action@v2
-        with:
-          tool: tauri-cli
+        run: cargo install tauri-cli --locked --version '^2'
 
       - name: Build frontend (Vite)
         working-directory: ${{ env.FRONTEND_DIR }}
